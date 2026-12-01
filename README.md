@@ -33,3 +33,26 @@ For the Calendar demo, configure a desktop OAuth client and select a study sessi
 ## AI assistance
 
 ChatGPT assisted with the Week 8 scaffold and the implementation and documentation of the Bayesian model, planner interface, and calendar integration.
+
+## Submission materials and status
+
+- [Individual project report and discussion](docs/report.md)
+- [Narrated project demonstration](docs/Bayesian_Study_Calendar_Demo.mp4)
+- [Original project milestones](docs/timeline.md)
+
+| Planned feature | Implementation and data |
+| --- | --- |
+| Define the Bayesian network and handcrafted CPTs | `src/bayes_model.py` and [parameter rationale](docs/model-plan.md) |
+| Infer outcomes and rank actions | `src/planner.py` |
+| Compare profiles and explore sensitivity | `app.py` and [three scenario inputs](data/scenarios.json) |
+| Schedule a study session | `src/calendar_client.py` and [OAuth setup](docs/calendar-setup.md) |
+| Reproduce results and check integrations | `setup_check.py` and [application tests](tests/test_project.py) |
+
+From the repository root, after installing dependencies, run both checks:
+
+```sh
+python setup_check.py
+python -m unittest discover -s tests -v
+```
+
+The first checks probability tables, all three profile decisions, expected utilities and stress sensitivity. The second checks a difficulty-only comparison, Streamlit profile changes, and mocked calendar insertion, duration, duplicate suppression, rest and busy slots. Success means both commands exit with status zero. Google credentials are required only for a live event. The remaining verification item is a live OAuth write. The model assumes one exam and aggregate mastery across the three concepts.
