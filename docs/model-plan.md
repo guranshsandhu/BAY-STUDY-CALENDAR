@@ -1,40 +1,19 @@
-# Week 8 model plan
+# Bayesian model and decision rule
 
-Status: design proposal; parameters and outputs are not yet validated.
+The network has six observed inputs. Three concept difficulties each take easy or hard. Mastery and current stress each take low or high. Days remaining takes near for 0–7 days and far for 8 or more days. The controlled root StudyAction takes intensive, review, or rest. Its uniform prior and the uniform input priors serve as defaults. The planner observes all six inputs and fixes the action for each query.
 
-Nine variables: Concept1Difficulty, Concept2Difficulty, Concept3Difficulty
-(each easy/hard); Mastery (low/high); CurrentStress (low/high);
-DaysRemaining (near/far); StudyAction (intensive/review/rest);
-ExamSuccess (false/true); ResultingStress (low/high).
+The difficulty nodes, mastery, days remaining, and action are parents of ExamSuccess. Current stress, days remaining, and action are parents of ResultingStress.
 
-Use the input exam date to calculate days remaining. Proposed near/far split:
-near means 0-7 days, far means 8+ days. Reject past exam dates in the final app.
-Mastery initially represents overall mastery across the three concepts.
+## Handcrafted conditional probabilities
 
-Each concept difficulty, Mastery, DaysRemaining and StudyAction points to
-ExamSuccess. CurrentStress, DaysRemaining and StudyAction point to ResultingStress.
-This retains distinct difficulty variables for at least three concepts.
-All input roots and CPTs will be handcrafted and explained in Week 9.
-To manage the 96 parent combinations of ExamSuccess, generate the table from
-a documented monotonic rule and review its values; do not hand-enter it blindly.
+Exam success starts at 0.62. High mastery adds 0.20. Each hard concept subtracts 0.09 and a near exam subtracts 0.10. Review adds 0.05 plus 0.025 per hard concept. Intensive study adds 0.09 plus 0.055 per hard concept and adds 0.05 for low mastery. Rest leaves the baseline in place. The probability is capped at 0.97. The larger benefit of intensive study models the extra preparation available for a student with difficult material or low mastery.
 
-Inference: for each candidate action a, query the joint distribution
-P(ExamSuccess, ResultingStress | observed inputs, StudyAction=a)
-using pgmpy VariableElimination. Treat StudyAction as a controlled root with
-no incoming edges; its prior is bookkeeping, not a learned user preference.
+High resulting stress starts at 0.08. High current stress adds 0.40 and a near exam adds 0.13. Review adds 0.12 and intensive study adds 0.35. Either study action adds another 0.15 when current stress is high, reflecting the additional burden on already stressed students. The probability is capped at 0.98.
 
-Proposed utility: U(success, stress) = 100*I(success) - 30*I(high stress).
-Compute EU(a)=sum over success/stress states of P(states|evidence,a)*U(states).
-Select the maximum expected utility, breaking ties toward fewer study hours.
-The utility weights and action effects need justification and scenario testing.
-No decision should be hardcoded to match an expected scenario.
+Each conditional table enumerates every parent combination and gives the complementary outcome probability as one minus the stated value. The parameters are illustrative modeling assumptions. They have not been estimated from student data.
 
-Actions: intensive = 5-hour block today; review = 1-hour session today;
-rest = no new study session, and remove only planner-owned study events if
-rest-day clearing is later implemented. Never delete unrelated calendar events.
-Use a separate test calendar and label events created by this application.
+## Inference and utility
 
-Recompute when mastery, difficulty, stress or exam timing changes. Initial
-version can use a manual refresh button rather than background automation.
-Test differing scenario choices after CPTs are implemented; predictions are
-not known yet. Check sensitivity to stress weights and time remaining.
+For each candidate action, pgmpy VariableElimination queries the joint posterior of ExamSuccess and ResultingStress under the supplied evidence and action. Utility awards 100 points for success and subtracts 30 points for high stress by default. Expected utility weights all four joint outcomes by their probabilities. The planner picks the highest expected utility and resolves ties in favor of fewer study hours.
+
+The scenario check exercises all three recommendations and confirms that dropping the stress penalty changes the stressed profile to intensive study. The interface exposes the input settings and stress penalty for further comparisons.

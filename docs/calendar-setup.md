@@ -1,18 +1,10 @@
-# Google Calendar setup (account steps)
+# Google Calendar setup
 
-1. In Google Cloud Console, create a project named Bayesian Study Planner.
-2. Enable Google Calendar API.
-3. Configure Google Auth Platform branding, audience and data access for a
-   personal testing app. If External/testing, add your own Google account as
-   a test user. A university-managed account may require administrator access.
-4. Create an OAuth client for a Desktop app, and download its JSON file.
-5. Save the file locally as credentials.json in the project root.
-6. Create a separate Google calendar named Study Planner Test and retain its ID.
-7. During Week 11, implement installed-app OAuth using google-auth-oauthlib,
-   requesting the narrowest event scope sufficient for the test calendar.
-   Store the resulting token only in token.json (already ignored by Git).
+1. Enable the Google Calendar API in a Google Cloud project.
+2. Configure the Google Auth Platform consent screen and add your account as a test user if the app is in testing.
+3. Create a Desktop app OAuth client and save the downloaded file as `credentials.json` in the project root.
+4. Create a dedicated calendar that your Google account owns. Copy its calendar ID from Settings and sharing.
+5. Run Streamlit locally. Choose a profile with a study recommendation, enter the calendar ID, and select a future start time and IANA time zone such as `America/Vancouver`.
+6. Click **Add study session to Google Calendar** and approve the browser prompt on first use.
 
-Week 8 does not require authorizing or creating events. No credentials are
-included in this starter, and the calendar function currently raises
-NotImplementedError. Final integration should preview actions before writing,
-handle conflicts and time zones, and avoid duplicate events on repeated refresh.
+The app requests permission to manage owned calendar events and keeps the local OAuth token in `token.json`. Both JSON files are ignored by Git. The app checks for overlapping busy events on the selected calendar and uses a stable event ID for repeat submissions of the same action and start time. A rest day adds no event.

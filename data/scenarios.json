@@ -8,8 +8,7 @@
       "Mastery": "low",
       "CurrentStress": "low",
       "DaysRemaining": "near"
-    },
-    "recommendation": "To be computed after CPTs and inference are implemented"
+    }
   },
   {
     "name": "Advanced student",
@@ -20,8 +19,7 @@
       "Mastery": "high",
       "CurrentStress": "low",
       "DaysRemaining": "far"
-    },
-    "recommendation": "To be computed after CPTs and inference are implemented"
+    }
   },
   {
     "name": "Highly stressed student",
@@ -32,7 +30,6 @@
       "Mastery": "high",
       "CurrentStress": "high",
       "DaysRemaining": "far"
-    },
-    "recommendation": "To be computed after CPTs and inference are implemented"
+    }
   }
 ]
