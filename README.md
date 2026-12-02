@@ -37,7 +37,8 @@ ChatGPT assisted with the Week 8 scaffold and the implementation and documentati
 ## Submission materials and status
 
 - [Individual project report and discussion](docs/report.md)
-- [Narrated project demonstration](docs/Bayesian_Study_Calendar_Demo.mp4)
+- [Five-minute class presentation](docs/COSC329_Project_Presentation.mp4)
+- [Short project demonstration](docs/Bayesian_Study_Calendar_Demo.mp4)
 - [Original project milestones](docs/timeline.md)
 
 | Planned feature | Implementation and data |
