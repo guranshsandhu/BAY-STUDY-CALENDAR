@@ -27,8 +27,25 @@ To isolate concept difficulty, hold mastery high, current stress low, and the ex
 
 The stressed profile also gives a close result. Rest wins by 0.50 points over intensive study. Removing the stress penalty reverses that decision. The simulated results demonstrate the consequences of the assumptions. Measuring actual exam outcomes, eliciting student-specific stress preferences, or representing mastery separately by concept would help assess whether the recommendations fit real students.
 
+## Full input experiment
+
+The three presets demonstrate all three actions. To see how typical those choices are within the model, [sweep.py](../sweep.py) crosses eight concept difficulty triples with both values of mastery, stress and exam proximity. Each of the 64 inputs receives equal weight. At a stress penalty of 30, five hours wins 56 times (87.5%), review twice (3.1%) and rest six times (9.4%). The [results table](../data/sweep.csv) contains every input, all three expected utilities and the winning action.
+
+The dominance of intensive study was less obvious from the balanced examples. Each hard concept increases the benefit of intensive study, while the utility function places no direct cost on time. For the advanced student with one hard concept, a cost of just 0.10 points per hour would subtract 0.50 from intensive study and 0.10 from review. Review would then win 74.40 to 74.10. A useful next experiment would repeat the sweep at multiple hourly costs and compare the decisions with student preferences. The counts describe the model under equal weighting. They cannot establish how often real students need intensive study.
+
 ## Verification and limitations
 
-The [scenario data](../data/scenarios.json), [model checks](../setup_check.py), and [application tests](../tests/test_project.py) accompany the implementation. The pass criteria are valid probability tables, correct expected utilities, the three expected decisions, a change under controlled difficulty and stress-weight tests, matching UI recommendations, and calendar requests with the expected duration and conflict and duplicate handling. These criteria evaluate implementation behavior. Predictive accuracy would require observed outcomes.
+The [run instructions](../README.md#run-locally) reproduce the following checks on Python 3.12. All four automated tests passed, along with the model checks and full input experiment.
 
-The Google API client supports local desktop OAuth and writes to an owned calendar. Integration tests use a simulated API response. A live write to an authorized calendar still needs verification. The planner handles one upcoming exam and one session per decision. It does not optimize a multi-exam timetable.
+| Evidence | Pass criterion and result |
+| --- | --- |
+| [Model checks](../setup_check.py) and [profiles](../data/scenarios.json) | The network passed validation, all three decisions matched, the expected utility identity held and removing the stress penalty selected intensive study for the stressed profile. |
+| [Difficulty and interface tests](../tests/test_project.py) | Review won with zero hard concepts and intensive study won with one through three. All three preset labels matched in Streamlit without exceptions. |
+| [Mock Calendar tests](../tests/test_project.py) | Five-hour and one-hour requests had the expected end times. Rest made no call, repeat submissions avoided duplicate insertion and a busy slot blocked insertion. |
+| [Full input experiment](../sweep.py) | All 64 unique cases matched the saved decisions and scores to two decimal places. |
+
+### Live Calendar test
+
+After desktop OAuth authorization, the advanced profile produced a light review session. The selected start was December 13, 2026 at 17:00 in America/Vancouver on the primary calendar. Streamlit reported “Study session saved.” Google Calendar displayed “Study Planner | Light review” from 5 to 6 PM on the selected date. The title, start and duration matched the expected result. Page 4 of the submitted PDF shows both screenshots. The [setup guide](calendar-setup.md) explains how to repeat this test with a future date.
+
+The planner handles one exam and one decision at a time. It uses aggregate mastery and cannot check a session against the exact exam time. The live check covered one review session. The other scheduling cases used simulated API responses.
