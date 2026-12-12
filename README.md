@@ -56,6 +56,22 @@ Set the stress penalty to zero for the highly stressed profile to see the recomm
 
 For the Calendar demo, configure a desktop OAuth client and select a study session on a dedicated calendar. A rest recommendation adds no event. See the [Calendar setup](docs/calendar-setup.md), [model design](docs/model-plan.md), and [project timeline](docs/timeline.md).
 
+## Google Calendar Integration — Live Demonstration
+
+The advanced student profile recommended a one-hour light review. The screenshots show the saved session in Streamlit and the matching event in Google Calendar.
+
+### 1. Streamlit confirmation
+
+Streamlit displayed **Study session saved** for December 13, 2026 at 17:00 in the America/Vancouver time zone.
+
+<img src="docs/screenshots/streamlit-confirmation.webp" alt="Streamlit confirms the study session was saved to the primary calendar for December 13 at 17:00 Vancouver time" width="480">
+
+### 2. Google Calendar event
+
+Google Calendar displayed **Study Planner | Light review** on Sunday, December 13, from **5:00 to 6:00 PM**. The date, start time and one-hour duration matched the request.
+
+<img src="docs/screenshots/google-calendar-event.webp" alt="Google Calendar event showing Light review on Sunday, December 13 from 5:00 to 6:00 PM" width="560">
+
 ## AI assistance
 
 ChatGPT assisted with the Week 8 scaffold and the implementation and documentation of the Bayesian model, planner interface, and calendar integration.
